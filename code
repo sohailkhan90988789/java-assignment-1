@@ -1,0 +1,191 @@
+
+	Code
+import java.util.Scanner;
+public class bankingsystem {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int balance = 1000;  // starting balance
+        int choice;
+
+        do {
+            System.out.println("\n--- Banking Menu ---");
+            System.out.println("1. Deposit Money");
+            System.out.println("2. Withdraw Money");
+            System.out.println("3. Check Balance");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter amount to deposit: ");
+                    int deposit = sc.nextInt();
+                    balance += deposit;
+                    System.out.println("Deposited " + deposit + " successfully!");
+                    break;
+
+                case 2:
+                    System.out.print("Enter amount to withdraw: ");
+                    int withdraw = sc.nextInt();
+                    if (withdraw <= balance) {
+                        balance -= withdraw;
+                        System.out.println("Withdrawn " + withdraw + " successfully!");
+                    } else {
+                        System.out.println("Insufficient balance!");
+                    }
+                    break;
+
+                case 3:
+                    System.out.println("Current Balance: " + balance);
+                    break;
+
+                case 4:
+                    System.out.println("Thank you for using our bank!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
+
+
+	Output
+
+Active code page: 65001
+
+C:\Users\dell\OneDrive\Desktop\java>java bankingsystem
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+
+--- Banking Menu ---
+1. Deposit Money
+2. Withdraw Money
+3. Check Balance
+4. Exit
+Enter your choice: 1
+Enter amount to deposit: 10000
+Deposited 10000 successfully!
+
+--- Banking Menu ---
+1. Deposit Money
+2. Withdraw Money
+3. Check Balance
+4. Exit
+Enter your choice: 3
+Current Balance: 11000
+
+--- Banking Menu ---
+1. Deposit Money
+2. Withdraw Money
+3. Check Balance
+4. Exit
+Enter your choice: 2
+Enter amount to withdraw: 1000
+Withdrawn 1000 successfully!
+
+--- Banking Menu ---
+1. Deposit Money
+2. Withdraw Money
+3. Check Balance
+4. Exit
+Enter your choice: 3
+Current Balance: 10000
+
+--- Banking Menu ---
+1. Deposit Money
+2. Withdraw Money
+3. Check Balance
+4. Exit
+________________________________________
+
+	Code Explanation
+
+1. Import Scanner
+import java.util.Scanner;
+•	Scanner is a class in Java used to take input from the user (like numbers, strings, etc.).
+•	Here, we use it to take inputs for choices, deposit, and withdrawal amounts.
+________________________________________
+2. Class & Main Method
+public class bankingsystem {
+    public static void main(String[] args) {
+•	The program starts execution from the main method.
+•	bankingsystem is the name of the class.
+________________________________________
+3. Create Scanner & Initial Balance
+Scanner sc = new Scanner(System.in);
+int balance = 1000;  // starting balance
+int choice;
+•	A Scanner object sc is created to read input from the keyboard.
+•	The variable balance stores the current money in the account (initially 1000).
+•	The variable choice will store which option the user selects from the menu.
+________________________________________
+4. Loop for Menu (do-while)
+do {
+   // menu options & operations
+} while (choice != 4);
+•	do-while loop ensures the menu keeps showing again and again until the user chooses 4 (Exit).
+•	If the user enters 4, the loop breaks and program ends.
+________________________________________
+5. Banking Menu
+System.out.println("\n--- Banking Menu ---");
+System.out.println("1. Deposit Money");
+System.out.println("2. Withdraw Money");
+System.out.println("3. Check Balance");
+System.out.println("4. Exit");
+System.out.print("Enter your choice: ");
+choice = sc.nextInt();
+•	Displays the banking options.
+•	Takes user input and stores it in choice.
+________________________________________
+6. Switch Case for User Choice
+switch (choice) {
+   case 1: // Deposit
+   case 2: // Withdraw
+   case 3: // Balance
+   case 4: // Exit
+   default: // Invalid choice
+}
+•	switch is used to perform different actions depending on what choice the user entered.
+________________________________________
+Case 1: Deposit Money
+System.out.print("Enter amount to deposit: ");
+int deposit = sc.nextInt();
+balance += deposit;
+System.out.println("Deposited " + deposit + " successfully!");
+•	User enters the deposit amount.
+•	That amount is added to balance.
+•	Confirmation message is shown.
+________________________________________
+Case 2: Withdraw Money
+System.out.print("Enter amount to withdraw: ");
+int withdraw = sc.nextInt();
+if (withdraw <= balance) {
+    balance -= withdraw;
+    System.out.println("Withdrawn " + withdraw + " successfully!");
+} else {
+    System.out.println("Insufficient balance!");
+}
+•	User enters the withdraw amount.
+•	If the withdrawal is less than or equal to the balance, money is deducted.
+•	Otherwise, it shows "Insufficient balance!".
+________________________________________
+Case 3: Check Balance
+System.out.println("Current Balance: " + balance);
+•	Simply shows the current balance.
+________________________________________
+Case 4: Exit
+System.out.println("Thank you for using our bank!");
+•	Ends the program with a thank-you message.
+________________________________________
+Default Case
+System.out.println("Invalid choice!");
+•	If user enters a number other than 1, 2, 3, 4, this message shows.
+________________________________________
+7. Closing Scanner
+sc.close();
+•	After the program ends, we close the Scanner object to free memory.
+
